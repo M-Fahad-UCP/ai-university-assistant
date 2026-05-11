@@ -1,6 +1,7 @@
 "use client";
 
 import { useState, useRef, useEffect, useCallback } from "react";
+import { useRouter } from "next/navigation";
 import { Send, StopCircle } from "lucide-react";
 import { Button } from "@/components/ui/button";
 import { Textarea } from "@/components/ui/textarea";
@@ -13,6 +14,7 @@ import { v4 as uuidv4 } from "uuid";
 interface ChatWindowProps {
   chatType?: ChatType;
   pdfId?: string;
+  initialChatId?: string;
   initialMessages?: ChatMessage[];
   placeholder?: string;
   onChatCreated?: (chatId: string) => void;
@@ -21,14 +23,16 @@ interface ChatWindowProps {
 export function ChatWindow({
   chatType = "general",
   pdfId,
+  initialChatId,
   initialMessages = [],
   placeholder = "Ask anything...",
   onChatCreated,
 }: ChatWindowProps) {
+  const router = useRouter();
   const [messages, setMessages] = useState<ChatMessage[]>(initialMessages);
   const [input, setInput] = useState("");
   const [isStreaming, setIsStreaming] = useState(false);
-  const [chatId, setChatId] = useState<string | undefined>();
+  const [chatId, setChatId] = useState<string | undefined>(initialChatId);
   const bottomRef = useRef<HTMLDivElement>(null);
   const textareaRef = useRef<HTMLTextAreaElement>(null);
   const abortControllerRef = useRef<AbortController | null>(null);
@@ -90,6 +94,9 @@ export function ChatWindow({
       if (newChatId && !chatId) {
         setChatId(newChatId);
         onChatCreated?.(newChatId);
+        if (chatType === "general") {
+          router.replace(`/chat?id=${newChatId}`);
+        }
       }
 
       // Stream the response

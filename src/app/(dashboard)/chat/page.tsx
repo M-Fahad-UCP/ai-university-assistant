@@ -37,7 +37,9 @@ export default async function ChatPage({ searchParams }: ChatPageProps) {
         <ChatSidebar chats={chats} activeChatId={chatId} />
         <div className="flex-1 overflow-hidden">
           <ChatWindow
+            key={chatId ?? "new"}
             chatType="general"
+            initialChatId={chatId}
             initialMessages={initialMessages}
             placeholder="Ask me any academic question — concepts, explanations, study tips..."
           />
