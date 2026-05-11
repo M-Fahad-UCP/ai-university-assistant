@@ -1,0 +1,147 @@
+{
+  "_readme": "Import these workflow definitions into your n8n instance via Settings > Import Workflow",
+
+  "workflows": [
+    {
+      "name": "PDF Processing Automation",
+      "description": "Triggered when a PDF is uploaded. Receives the extracted text via webhook, processes it, and stores chunks in Supabase.",
+      "trigger": "Webhook POST /webhook/process-pdf",
+      "nodes": [
+        {
+          "type": "Webhook",
+          "name": "PDF Upload Trigger",
+          "parameters": {
+            "path": "process-pdf",
+            "httpMethod": "POST",
+            "responseMode": "lastNode"
+          }
+        },
+        {
+          "type": "Code",
+          "name": "Chunk Text",
+          "parameters": {
+            "code": "const text = $input.item.json.extractedText;\nconst chunkSize = 1000;\nconst chunks = [];\nfor (let i = 0; i < text.length; i += chunkSize) {\n  chunks.push({ index: chunks.length, content: text.slice(i, i + chunkSize) });\n}\nreturn chunks.map(c => ({ json: c }));"
+          }
+        },
+        {
+          "type": "HTTP Request",
+          "name": "Store Chunks in Supabase",
+          "parameters": {
+            "url": "={{ $env.SUPABASE_URL }}/rest/v1/pdf_chunks",
+            "method": "POST",
+            "headers": {
+              "apikey": "={{ $env.SUPABASE_SERVICE_ROLE_KEY }}",
+              "Authorization": "Bearer {{ $env.SUPABASE_SERVICE_ROLE_KEY }}"
+            },
+            "body": {
+              "pdf_id": "={{ $input.first().json.pdfId }}",
+              "user_id": "={{ $input.first().json.userId }}",
+              "chunk_index": "={{ $json.index }}",
+              "content": "={{ $json.content }}"
+            }
+          }
+        },
+        {
+          "type": "Respond to Webhook",
+          "name": "Return Success",
+          "parameters": {
+            "responseBody": "{ \"success\": true, \"chunksStored\": {{ $runIndex + 1 }} }"
+          }
+        }
+      ]
+    },
+
+    {
+      "name": "Chat Memory Sync",
+      "description": "Syncs AI chat conversations to Supabase and optionally sends to a WhatsApp/Telegram bot.",
+      "trigger": "Webhook POST /webhook/chat-sync",
+      "nodes": [
+        {
+          "type": "Webhook",
+          "name": "Chat Message Trigger",
+          "parameters": {
+            "path": "chat-sync",
+            "httpMethod": "POST"
+          }
+        },
+        {
+          "type": "IF",
+          "name": "Check Role",
+          "parameters": {
+            "conditions": {
+              "string": [{ "value1": "={{ $json.role }}", "operation": "equals", "value2": "assistant" }]
+            }
+          }
+        },
+        {
+          "type": "HTTP Request",
+          "name": "Save to Supabase Messages",
+          "parameters": {
+            "url": "={{ $env.SUPABASE_URL }}/rest/v1/messages",
+            "method": "POST",
+            "headers": {
+              "apikey": "={{ $env.SUPABASE_SERVICE_ROLE_KEY }}",
+              "Prefer": "return=representation"
+            },
+            "body": {
+              "chat_id": "={{ $json.chatId }}",
+              "user_id": "={{ $json.userId }}",
+              "role": "={{ $json.role }}",
+              "content": "={{ $json.content }}"
+            }
+          }
+        }
+      ]
+    },
+
+    {
+      "name": "Timetable AI Query Handler",
+      "description": "Receives natural language timetable questions, fetches schedule from Supabase, and returns AI-formatted answer.",
+      "trigger": "Webhook POST /webhook/timetable-query",
+      "nodes": [
+        {
+          "type": "Webhook",
+          "name": "Timetable Query Trigger",
+          "parameters": { "path": "timetable-query", "httpMethod": "POST" }
+        },
+        {
+          "type": "HTTP Request",
+          "name": "Fetch User Timetable",
+          "parameters": {
+            "url": "={{ $env.SUPABASE_URL }}/rest/v1/timetable_entries?user_id=eq.={{ $json.userId }}&select=*",
+            "headers": { "apikey": "={{ $env.SUPABASE_SERVICE_ROLE_KEY }}" }
+          }
+        },
+        {
+          "type": "HTTP Request",
+          "name": "Call OpenAI",
+          "parameters": {
+            "url": "https://api.openai.com/v1/chat/completions",
+            "method": "POST",
+            "headers": { "Authorization": "Bearer {{ $env.OPENAI_API_KEY }}" },
+            "body": {
+              "model": "gpt-4o",
+              "messages": [
+                {
+                  "role": "system",
+                  "content": "You answer timetable questions based on provided schedule data."
+                },
+                {
+                  "role": "user",
+                  "content": "Schedule: {{ JSON.stringify($('Fetch User Timetable').all()) }}\n\nQuestion: {{ $('Timetable Query Trigger').item.json.question }}"
+                }
+              ]
+            }
+          }
+        },
+        {
+          "type": "Respond to Webhook",
+          "name": "Return AI Answer",
+          "parameters": {
+            "responseBody": "={{ { answer: $json.choices[0].message.content } }}"
+          }
+        }
+      ]
+    }
+  ]
+}
