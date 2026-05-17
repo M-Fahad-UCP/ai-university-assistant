@@ -51,9 +51,9 @@ export function PDFChatSection({ initialPdfs }: PDFChatSectionProps) {
   };
 
   return (
-    <div className="flex h-full">
+    <div className="flex flex-col md:flex-row h-full">
       {/* PDF list panel */}
-      <div className="w-72 border-r flex flex-col">
+      <div className="md:w-72 md:flex-shrink-0 border-b md:border-b-0 md:border-r flex flex-col max-h-[40vh] md:max-h-none">
         <div className="p-3 border-b flex gap-2">
           <Button
             size="sm"
@@ -119,7 +119,7 @@ export function PDFChatSection({ initialPdfs }: PDFChatSectionProps) {
                   </div>
                   <button
                     onClick={(e) => { e.stopPropagation(); handleDelete(pdf.id); }}
-                    className="opacity-0 group-hover:opacity-100 transition-opacity text-muted-foreground hover:text-destructive mt-0.5"
+                    className="md:opacity-0 md:group-hover:opacity-100 transition-opacity text-muted-foreground hover:text-destructive mt-0.5"
                   >
                     <Trash2 className="w-3.5 h-3.5" />
                   </button>
@@ -131,7 +131,7 @@ export function PDFChatSection({ initialPdfs }: PDFChatSectionProps) {
       </div>
 
       {/* Chat panel */}
-      <div className="flex-1 overflow-hidden">
+      <div className="flex-1 overflow-hidden min-h-0">
         {selectedPdf ? (
           <div className="flex flex-col h-full">
             <div className="p-3 border-b bg-muted/20 flex items-center gap-2">

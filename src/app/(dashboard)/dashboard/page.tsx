@@ -68,17 +68,17 @@ export default async function DashboardPage() {
     <div className="flex flex-col h-full overflow-y-auto">
       <Navbar title="Dashboard" profile={profile} />
 
-      <div className="flex-1 p-6 space-y-6">
+      <div className="flex-1 p-4 sm:p-6 space-y-4 sm:space-y-6">
         {/* Welcome header */}
         <div>
-          <h2 className="text-2xl font-bold">
+          <h2 className="text-xl sm:text-2xl font-bold">
             Good {getGreeting()},{" "}
             <span className="text-primary">
               {profile?.full_name?.split(" ")[0] ?? "Student"}
             </span>{" "}
             👋
           </h2>
-          <p className="text-muted-foreground mt-1">
+          <p className="text-sm sm:text-base text-muted-foreground mt-1">
             {profile?.course && profile?.university
               ? `${profile.course} · ${profile.university}`
               : "Welcome to your AI University Assistant"}
@@ -86,7 +86,7 @@ export default async function DashboardPage() {
         </div>
 
         {/* Quick actions */}
-        <div className="grid grid-cols-2 md:grid-cols-4 gap-4">
+        <div className="grid grid-cols-2 md:grid-cols-4 gap-3 sm:gap-4">
           {quickActions.map(({ href, icon: Icon, title, description, color }) => (
             <Link key={href} href={href}>
               <Card className="hover:shadow-md transition-all hover:-translate-y-0.5 cursor-pointer h-full">
@@ -102,9 +102,9 @@ export default async function DashboardPage() {
           ))}
         </div>
 
-        <div className="grid md:grid-cols-3 gap-6">
+        <div className="grid md:grid-cols-2 lg:grid-cols-3 gap-4 sm:gap-6">
           {/* Today's classes */}
-          <Card className="md:col-span-1">
+          <Card className="md:col-span-2 lg:col-span-1">
             <CardHeader className="pb-3">
               <CardTitle className="text-base flex items-center gap-2">
                 <Calendar className="w-4 h-4 text-primary" />
@@ -220,7 +220,7 @@ export default async function DashboardPage() {
         </div>
 
         {/* Stats */}
-        <div className="grid grid-cols-2 md:grid-cols-4 gap-4">
+        <div className="grid grid-cols-2 md:grid-cols-4 gap-3 sm:gap-4">
           {[
             { label: "Total Chats", value: chats.length, icon: "💬" },
             { label: "PDFs Uploaded", value: 0, icon: "📄" },

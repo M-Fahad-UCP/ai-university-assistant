@@ -130,13 +130,13 @@ export function AssignmentView({ initialAssignments }: AssignmentViewProps) {
   return (
     <div className="flex flex-col h-full overflow-hidden">
       {/* Tab bar */}
-      <div className="flex gap-1 p-3 border-b bg-background overflow-x-auto">
+      <div className="flex gap-1 p-2 sm:p-3 border-b bg-background overflow-x-auto">
         {tabs.map(({ id, icon: Icon, label }) => (
           <button
             key={id}
             onClick={() => setActiveTab(id)}
             className={cn(
-              "flex items-center gap-1.5 px-4 py-2 rounded-lg text-sm font-medium transition-colors whitespace-nowrap",
+              "flex items-center gap-1.5 px-3 sm:px-4 py-2 rounded-lg text-sm font-medium transition-colors whitespace-nowrap",
               activeTab === id
                 ? "bg-primary text-primary-foreground"
                 : "text-muted-foreground hover:bg-muted"
@@ -158,7 +158,7 @@ export function AssignmentView({ initialAssignments }: AssignmentViewProps) {
         )}
 
         {activeTab === "list" && (
-          <div className="h-full overflow-y-auto p-4 space-y-4">
+          <div className="h-full overflow-y-auto p-3 sm:p-4 space-y-4">
             <div className="flex items-center justify-between">
               <h2 className="font-semibold">Your Assignments</h2>
               <Button size="sm" onClick={() => setShowAddForm(!showAddForm)} className="gap-1">
@@ -260,7 +260,7 @@ export function AssignmentView({ initialAssignments }: AssignmentViewProps) {
         )}
 
         {activeTab === "ideas" && (
-          <div className="h-full overflow-y-auto p-4 space-y-4">
+          <div className="h-full overflow-y-auto p-3 sm:p-4 space-y-4">
             <Card>
               <CardHeader className="pb-3">
                 <CardTitle className="text-base">Generate Assignment Ideas</CardTitle>
@@ -297,7 +297,7 @@ export function AssignmentView({ initialAssignments }: AssignmentViewProps) {
             </Card>
 
             {ideas.length > 0 && (
-              <div className="grid md:grid-cols-2 gap-4">
+              <div className="grid sm:grid-cols-2 gap-3 sm:gap-4">
                 {ideas.map((idea, i) => (
                   <Card key={i}>
                     <CardContent className="p-4">
@@ -325,7 +325,7 @@ export function AssignmentView({ initialAssignments }: AssignmentViewProps) {
         )}
 
         {activeTab === "outline" && (
-          <div className="h-full overflow-y-auto p-4 space-y-4">
+          <div className="h-full overflow-y-auto p-3 sm:p-4 space-y-4">
             <Card>
               <CardHeader className="pb-3">
                 <CardTitle className="text-base">Generate Report Outline</CardTitle>

@@ -33,9 +33,9 @@ export default async function ChatPage({ searchParams }: ChatPageProps) {
   return (
     <div className="flex flex-col h-full">
       <Navbar title="AI Chat" profile={profile} />
-      <div className="flex flex-1 overflow-hidden">
+      <div className="flex flex-col md:flex-row flex-1 overflow-hidden">
         <ChatSidebar chats={chats} activeChatId={chatId} />
-        <div className="flex-1 overflow-hidden">
+        <div className="flex-1 overflow-hidden min-h-0">
           <ChatWindow
             key={chatId ?? "new"}
             chatType="general"
