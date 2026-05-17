@@ -160,7 +160,7 @@ export function ChatWindow({
   return (
     <div className="flex flex-col h-full">
       {/* Messages area */}
-      <div className="flex-1 overflow-y-auto chat-scroll p-4 space-y-4">
+      <div className="flex-1 overflow-y-auto chat-scroll p-3 sm:p-4 space-y-4">
         {messages.length === 0 && (
           <div className="flex flex-col items-center justify-center h-full gap-3 text-center">
             <div className="w-16 h-16 rounded-2xl bg-primary/10 flex items-center justify-center">
@@ -179,7 +179,7 @@ export function ChatWindow({
       </div>
 
       {/* Input area */}
-      <div className="border-t p-4">
+      <div className="border-t p-3 sm:p-4">
         <div className="flex gap-2 items-end">
           <Textarea
             ref={textareaRef}

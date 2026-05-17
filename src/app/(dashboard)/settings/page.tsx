@@ -15,7 +15,7 @@ export default async function SettingsPage() {
   return (
     <div className="flex flex-col h-full">
       <Navbar title="Settings" profile={profile} />
-      <div className="flex-1 overflow-y-auto p-6">
+      <div className="flex-1 overflow-y-auto p-4 sm:p-6">
         <div className="max-w-2xl mx-auto">
           <SettingsForm profile={profile} userEmail={user.email ?? ""} />
         </div>

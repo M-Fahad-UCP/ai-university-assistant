@@ -7,8 +7,8 @@ export const metadata: Metadata = { title: "Sign Up" };
 
 export default function SignupPage() {
   return (
-    <div className="min-h-screen flex items-center justify-center p-8 bg-muted/30">
-      <div className="w-full max-w-md space-y-8">
+    <div className="min-h-screen flex items-center justify-center p-4 sm:p-6 md:p-8 bg-muted/30">
+      <div className="w-full max-w-md space-y-6 sm:space-y-8">
         <div className="text-center">
           <Link href="/" className="flex items-center justify-center gap-2 mb-6">
             <div className="w-10 h-10 rounded-xl bg-primary flex items-center justify-center">

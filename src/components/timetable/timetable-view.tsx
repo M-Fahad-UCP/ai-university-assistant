@@ -69,7 +69,7 @@ export function TimetableView({ initialEntries }: TimetableViewProps) {
   return (
     <div className="flex flex-col h-full overflow-hidden">
       {/* Toolbar */}
-      <div className="flex items-center gap-3 p-4 border-b bg-background">
+      <div className="flex items-center gap-2 sm:gap-3 p-3 sm:p-4 border-b bg-background flex-wrap">
         <div className="flex rounded-lg border overflow-hidden">
           <button
             onClick={() => setView("grid")}
@@ -113,7 +113,7 @@ export function TimetableView({ initialEntries }: TimetableViewProps) {
           />
         </div>
       ) : (
-        <div className="flex-1 overflow-y-auto p-4">
+        <div className="flex-1 overflow-y-auto p-3 sm:p-4">
           {showForm && (
             <Card className="mb-4">
               <CardContent className="pt-4">
@@ -136,7 +136,7 @@ export function TimetableView({ initialEntries }: TimetableViewProps) {
               </Button>
             </div>
           ) : (
-            <div className="grid md:grid-cols-2 lg:grid-cols-3 xl:grid-cols-4 gap-4">
+            <div className="grid sm:grid-cols-2 lg:grid-cols-3 xl:grid-cols-4 gap-3 sm:gap-4">
               {DAYS.map((day) => {
                 const dayEntries = filterTimetableByDay(entries, day);
                 return (
